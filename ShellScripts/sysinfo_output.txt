@@ -1,0 +1,14 @@
+============================================================
+Name: LakshayYadav | Roll No: 2601730289 | Date: Tue Nov 24 14:37:31 UTC 2026
+============================================================
+CPU Model      : 13th Gen Intel(R) Core(TM) i5-1334U
+CPU Cores      : 12
+Memory Usage   : Total: 7.6Gi, Used: 530Mi
+------------------------------------------------------------
+Top 3 Processes by CPU Usage:
+    PID COMMAND         %CPU
+      1 systemd          0.1
+     88 systemd-udevd    0.0
+    338 bash             0.0
+============================================================
+Report generated successfully.
