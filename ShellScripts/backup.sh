@@ -1,39 +1,38 @@
 #!/bin/bash
-# Author: <Your Name> (Roll No: <Your Roll Number>)
-# Description: Compresses a target folder into a timestamped backup archive.
 
-# 1. Check if argument is provided
+# Backup Automation Script
+# Author: Lakshay Yadav
+# Roll No: 2601730289
+
 if [ -z "$1" ]; then
-    echo "Usage: ./backup.sh <folder>"
+    echo "Usage: $0 <source_folder>"
     exit 1
 fi
 
-SOURCE_DIR="$1"
+SOURCE="$1"
 
-# 2. Check if directory exists
-if [ ! -d "$SOURCE_DIR" ]; then
-    echo "Error: Directory '$SOURCE_DIR' does not exist."
+if [ ! -d "$SOURCE" ]; then
+    echo "Error: Source folder does not exist."
     exit 1
 fi
 
-# 3. Create backup directory and timestamped filename
 BACKUP_DIR="$HOME/DeveloperPortfolio_Backups"
 mkdir -p "$BACKUP_DIR"
 
-TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
-ARCHIVE_NAME="backup_${TIMESTAMP}.tar.gz"
-ARCHIVE_PATH="${BACKUP_DIR}/${ARCHIVE_NAME}"
-LOG_FILE="${BACKUP_DIR}/backup.log"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+ARCHIVE="$BACKUP_DIR/backup_$TIMESTAMP.tar.gz"
 
-# 4. Compress folder
-tar -czf "$ARCHIVE_PATH" -C "$(dirname "$SOURCE_DIR")" "$(basename "$SOURCE_DIR")" 2>/dev/null
+tar -czf "$ARCHIVE" -C "$(dirname "$SOURCE")" "$(basename "$SOURCE")"
 
 if [ $? -eq 0 ]; then
-    FILE_SIZE=$(du -h "$ARCHIVE_PATH" | cut -f1)
-    echo "Success: Backup created -> $ARCHIVE_NAME (Size: $FILE_SIZE)"
-    echo "[$TIMESTAMP] SUCCESS: Backed up '$SOURCE_DIR' to '$ARCHIVE_PATH' ($FILE_SIZE)" >> "$LOG_FILE"
+    SIZE=$(du -h "$ARCHIVE" | cut -f1)
+
+    echo "Backup created successfully!"
+    echo "Archive: $ARCHIVE"
+    echo "Size: $SIZE"
+
+    echo "$(date): Backup created: $ARCHIVE | Size: $SIZE" >> "$BACKUP_DIR/backup.log"
 else
-    echo "Error: Backup failed."
-    echo "[$TIMESTAMP] FAILED: Could not back up '$SOURCE_DIR'" >> "$LOG_FILE"
+    echo "Backup failed."
     exit 1
 fi
