@@ -1,0 +1,9 @@
+Name: Lakshay Yadav
+Roll Number: 2601730289
+Course: B.Tech CSE (AI & ML)
+University: K.R. Mangalam University
+Graduation: 2028
+GitHub: https://github.com/Lakshayyadav90
+LinkedIn: https://linkedin.com/in/lakshay-yadav-526403431
+Skills: Python, Linux, Git, HTML
+Projects: Line Following Robot, Motion Detection Security Alarm
