@@ -1,0 +1,32 @@
+# API Summary
+
+## What is a REST API?
+
+A REST API allows applications to communicate with each other using HTTP methods and endpoints. It transfers data in formats such as JSON.
+
+## GitHub API
+
+The GitHub REST API was used to fetch public profile information using the username Lakshayyadav90.
+
+Endpoint:
+https://api.github.com/users/Lakshayyadav90
+
+The profile data was saved in github_profile.json. The jq tool was used to extract selected fields such as name, public repositories, followers, and account creation date.
+
+## JSONPlaceholder API
+
+The JSONPlaceholder API was used to retrieve sample posts.
+
+Endpoint:
+https://jsonplaceholder.typicode.com/posts
+
+The response was saved in sample_posts.json. The jq length command was used to count the number of posts.
+
+## HTTP Status Codes
+
+- 200 OK: The request was successful.
+- 404 Not Found: The requested resource could not be found.
+
+## jq
+
+jq is a command-line JSON processor used to extract, filter and format JSON data.
